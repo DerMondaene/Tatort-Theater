@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <!-- Steel Blade -->
+  <polygon points="48,16 39,21 25,35 29,39 43,25" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="27" y1="37" x2="45" y2="19" stroke="#ffffff" stroke-width="1.4"/>
+  <!-- Gold Crossguard -->
+  <rect x="20" y="32" width="14" height="4" rx="2" transform="rotate(45 27 34)" fill="#eab308" stroke="#854d0e" stroke-width="1.3"/>
+  <!-- Grip & Pommel -->
+  <line x1="24" y1="40" x2="17" y2="47" stroke="#7f1d1d" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="15" cy="49" r="3" fill="#eab308" stroke="#854d0e" stroke-width="1.2"/>
+</svg>

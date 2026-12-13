@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <!-- Maskenbildnerin: Powder puff & makeup brush + portrait -->
+  <path d="M16 56c2-10 8-14 16-14s14 4 16 14z" fill="#6d28d9"/>
+  <path d="M20 32c0-11 5-17 12-17s12 6 12 17z" fill="#3b0764"/>
+  <ellipse cx="32" cy="29" rx="9.5" ry="10.5" fill="#fde6d8" stroke="#5b21b6" stroke-width="1.2"/>
+  <circle cx="28.5" cy="29" r="1.4" fill="#2e1065"/>
+  <circle cx="35.5" cy="29" r="1.4" fill="#2e1065"/>
+  <path d="M29.5 34c1.8 1.5 3.4 1.5 5 0" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Makeup brush on right -->
+  <line x1="47" y1="48" x2="53" y2="25" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M51 25l3-6 2 6z" fill="#ec4899"/>
+</svg>

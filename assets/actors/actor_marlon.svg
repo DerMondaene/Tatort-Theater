@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <!-- Tuxedo shoulders -->
+  <path d="M14 56c2-10 8-14 18-14s16 4 18 14z" fill="#0f172a"/>
+  <polygon points="27,42 32,51 37,42" fill="#ffffff"/>
+  <!-- Bowtie -->
+  <polygon points="28,43 32,45 28,47" fill="#0284c7"/>
+  <polygon points="36,43 32,45 36,47" fill="#0284c7"/>
+  <!-- Face -->
+  <ellipse cx="32" cy="28" rx="10" ry="11" fill="#fde6d8" stroke="#78350f" stroke-width="1.2"/>
+  <!-- Quiff hair -->
+  <path d="M22 25c0-8 5-13 13-12 5 1 8 5 7 12-3-4-15-4-20 0z" fill="#1e293b"/>
+  <!-- Eyes & confident smirk -->
+  <circle cx="28.5" cy="28" r="1.4" fill="#0f172a"/>
+  <circle cx="35.5" cy="28" r="1.4" fill="#0f172a"/>
+  <path d="M29 33.5c2.5 1.5 5 1 6.5-0.5" fill="none" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

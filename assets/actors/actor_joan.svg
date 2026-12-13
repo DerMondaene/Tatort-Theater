@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <!-- Classic updo bun -->
+  <circle cx="32" cy="13" r="6" fill="#431407"/>
+  <path d="M20 31c0-9 5-15 12-15s12 6 12 15z" fill="#431407"/>
+  <!-- Elegant gown -->
+  <path d="M16 56c2-10 8-14 16-14s14 4 16 14z" fill="#ea580c" stroke="#9a3412" stroke-width="1.5"/>
+  <!-- Face -->
+  <ellipse cx="32" cy="29" rx="10" ry="11" fill="#fed7aa" stroke="#9a3412" stroke-width="1.2"/>
+  <!-- Eyes & red lips -->
+  <circle cx="28.5" cy="29" r="1.4" fill="#271005"/>
+  <circle cx="35.5" cy="29" r="1.4" fill="#271005"/>
+  <path d="M29 34.5c2 1.8 4 1.8 6 0" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <!-- Gold earrings -->
+  <circle cx="21.5" cy="32" r="2" fill="#facc15"/>
+  <circle cx="42.5" cy="32" r="2" fill="#facc15"/>
+</svg>

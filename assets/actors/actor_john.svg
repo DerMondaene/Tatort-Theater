@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+  <!-- Velvet jacket & ascot -->
+  <path d="M14 56c2-10 8-14 18-14s16 4 18 14z" fill="#312e81"/>
+  <path d="M28 42h8l-4 9z" fill="#c7d2fe"/>
+  <!-- Face -->
+  <ellipse cx="32" cy="28" rx="10" ry="11" fill="#f5d0b5" stroke="#78350f" stroke-width="1.2"/>
+  <!-- Salt & pepper hair -->
+  <path d="M22 25c1-8 19-8 20 0-3-3-17-3-20 0z" fill="#475569"/>
+  <!-- Mustache -->
+  <path d="M27.5 32.5c2-1.5 7-1.5 9 0" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="28.5" cy="27.5" r="1.4" fill="#1e1b4b"/>
+  <circle cx="35.5" cy="27.5" r="1.4" fill="#1e1b4b"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <!-- Blonde bob hair -->
+  <path d="M19 33c0-11 5-18 13-18s13 7 13 18c0 4-2 7-4 8H23c-2-1-4-4-4-8z" fill="#facc15" stroke="#ca8a04" stroke-width="1.2"/>
+  <!-- Rose dress -->
+  <path d="M16 56c2-10 8-14 16-14s14 4 16 14z" fill="#e11d48" stroke="#881337" stroke-width="1.5"/>
+  <!-- Face -->
+  <ellipse cx="32" cy="29" rx="9.5" ry="10.5" fill="#fde6d8" stroke="#9f1239" stroke-width="1.1"/>
+  <!-- Side bangs -->
+  <path d="M22.5 26c4-5 12-5 19 0-2-7-17-7-19 0z" fill="#eab308"/>
+  <circle cx="28.5" cy="29" r="1.4" fill="#4c0519"/>
+  <circle cx="35.5" cy="29" r="1.4" fill="#4c0519"/>
+  <path d="M29.5 34c1.8 1.6 3.4 1.6 5 0" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

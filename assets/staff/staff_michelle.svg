@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+  <!-- Regisseurin Michelle McCollin: Glasses, Megaphone/Clapperboard -->
+  <path d="M15 56c2-10 8-14 17-14s15 4 17 14z" fill="#9d174d"/>
+  <path d="M19 33c0-11 5-18 13-18s13 7 13 18z" fill="#500724"/>
+  <ellipse cx="32" cy="29" rx="9.5" ry="10.5" fill="#fde6d8" stroke="#831843" stroke-width="1.2"/>
+  <!-- Director Glasses -->
+  <circle cx="28" cy="28.5" r="3" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+  <circle cx="36" cy="28.5" r="3" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="31" y1="28.5" x2="33" y2="28.5" stroke="#1f2937" stroke-width="1.5"/>
+  <path d="M29 34.5c2 1.2 4 1.2 6 0" fill="none" stroke="#9d174d" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Megaphone -->
+  <polygon points="45,35 55,30 55,41 45,37" fill="#facc15" stroke="#854d0e" stroke-width="1.2"/>
+</svg>

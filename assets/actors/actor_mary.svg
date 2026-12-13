@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="4" y="4" width="56" height="56" rx="12" fill="#fae8ff" stroke="#c026d3" stroke-width="2"/>
+  <!-- Flowing auburn curls -->
+  <path d="M17 34c-2-12 4-22 15-22s17 10 15 22c1 6-2 11-5 13H22c-3-2-6-7-5-13z" fill="#701a75"/>
+  <!-- Dress -->
+  <path d="M16 56c2-10 8-14 16-14s14 4 16 14z" fill="#d946ef" stroke="#86198f" stroke-width="1.5"/>
+  <!-- Pearl necklace -->
+  <path d="M25 43c4 3 10 3 14 0" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-dasharray="2 2"/>
+  <!-- Face -->
+  <ellipse cx="32" cy="29" rx="10" ry="11" fill="#fde6d8" stroke="#b45309" stroke-width="1.2"/>
+  <!-- Hair bangs -->
+  <path d="M22 26c3-6 11-7 20 0-2-8-18-8-20 0z" fill="#86198f"/>
+  <!-- Eyes & smile -->
+  <circle cx="28.5" cy="29" r="1.4" fill="#3b0764"/>
+  <circle cx="35.5" cy="29" r="1.4" fill="#3b0764"/>
+  <path d="M29 34c2 2 4 2 6 0" fill="none" stroke="#be185d" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Tiara -->
+  <path d="M25 18l3.5-4 3.5 3 3.5-3 3.5 4z" fill="#facc15" stroke="#a16207" stroke-width="1"/>
+</svg>
