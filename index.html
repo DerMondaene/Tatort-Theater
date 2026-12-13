@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenrock Village – Tatort Theater</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    :root {
+      --velvet-dark: #19090d;
+      --velvet-mid: #2c1018;
+      --brass-light: #f3d778;
+      --brass-dark: #a67c1e;
+      --parchment-bg: #f6ecd5;
+      --parchment-edge: #dfc798;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #461623 0%, #1d090e 58%, #0f0407 100%);
+      color: #f8f1e5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-theatre {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-parchment {
+      font-family: 'Crimson Text', serif;
+    }
+
+    /* Vintage Clue Card Styling */
+    .clue-card {
+      background:
+        linear-gradient(180deg, rgba(255, 250, 238, 0.94) 0%, rgba(242, 226, 193, 0.97) 100%);
+      border: 2px solid #9a7426;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 0 28px rgba(154, 116, 38, 0.25);
+      color: #26160e;
+    }
+
+    .clue-row {
+      background: rgba(255, 252, 245, 0.72);
+      border: 1px solid rgba(154, 116, 38, 0.32);
+      transition: all 0.16s ease;
+    }
+
+    .clue-row:hover {
+      background: rgba(255, 252, 245, 0.96);
+      border-color: #9a7426;
+      transform: translateX(2px);
+    }
+
+    .clue-row.clue-checked {
+      opacity: 0.56;
+      background: rgba(220, 208, 184, 0.55);
+    }
+
+    .clue-row.clue-checked p {
+      text-decoration: line-through;
+    }
+
+    /* Mahogany & Brass Logic Board */
+    .logic-board {
+      background:
+        linear-gradient(145deg, #3b1e14 0%, #24110b 52%, #190b07 100%);
+      border: 2px solid #8c661c;
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(243, 215, 120, 0.28);
+    }
+
+    /* Board Cells */
+    .board-cell {
+      background: rgba(18, 9, 6, 0.58);
+      border: 1.5px dashed rgba(212, 175, 55, 0.28);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.65);
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .board-cell:hover {
+      border-color: rgba(243, 215, 120, 0.72);
+      background: rgba(56, 31, 20, 0.62);
+    }
+
+    .board-cell.drag-over {
+      border: 2px solid #f3d778;
+      background: rgba(212, 175, 55, 0.22);
+      transform: scale(1.03);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.45);
+    }
+
+    .board-cell.cell-error {
+      border: 2px solid #ef4444 !important;
+      background: rgba(185, 28, 28, 0.35) !important;
+      animation: shake 0.36s ease;
+    }
+
+    .board-cell.cell-correct {
+      border: 2px solid #22c55e !important;
+      background: rgba(21, 128, 61, 0.28) !important;
+    }
+
+    .board-cell.cell-target-win {
+      border: 2px solid #facc15 !important;
+      background: rgba(234, 179, 8, 0.26) !important;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.4);
+    }
+
+    .board-cell.cell-valid-target {
+      border: 2px solid #facc15 !important;
+      background: rgba(250, 204, 21, 0.16) !important;
+      box-shadow: inset 0 0 12px rgba(250, 204, 21, 0.28);
+      animation: pulseTarget 1.35s infinite ease-in-out;
+    }
+
+    @keyframes pulseTarget {
+      0%, 100% { border-color: rgba(250, 204, 21, 0.55); }
+      50% { border-color: rgba(250, 204, 21, 1); }
+    }
+
+    /* Tactile Game Tokens (Plastikplättchen) */
+    .game-token {
+      border-radius: 10px;
+      cursor: grab;
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s ease, filter 0.14s ease;
+      box-shadow:
+        0 4px 0 rgba(18, 10, 6, 0.88),
+        0 7px 12px rgba(0, 0, 0, 0.48),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.28);
+      position: relative;
+      touch-action: manipulation;
+    }
+
+    .game-token:hover {
+      transform: translateY(-2px) scale(1.025);
+      filter: brightness(1.06);
+    }
+
+    .game-token:active {
+      cursor: grabbing;
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .game-token.selected-token {
+      outline: 3px solid #facc15;
+      outline-offset: 2px;
+      transform: translateY(-3px) scale(1.04);
+      z-index: 20;
+    }
+
+    .token-tray-slot {
+      background: rgba(12, 6, 4, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .btn-brass {
+      background: linear-gradient(180deg, #f3d778 0%, #c89b32 55%, #9e7418 100%);
+      color: #1f1205;
+      border: 1px solid #fae59b;
+      box-shadow: 0 3px 0 #5e4309, 0 6px 14px rgba(0, 0, 0, 0.45);
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .btn-brass:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-brass:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #5e4309;
+    }
+
+    .btn-velvet {
+      background: linear-gradient(180deg, #4b1b27 0%, #2c0e16 100%);
+      color: #f6e7c8;
+      border: 1px solid rgba(243, 215, 120, 0.35);
+      box-shadow: 0 3px 0 #140509;
+      transition: all 0.14s ease;
+    }
+
+    .btn-velvet:hover {
+      border-color: #f3d778;
+      filter: brightness(1.12);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.24s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+
+    /* Mobile safe-area spacing */
+    @supports (padding: max(0px)) {
+      body {
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(20, 9, 12, 0.5);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(200, 155, 50, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(243, 215, 120, 0.75);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- TOP THEATER HEADER BAR -->
+  <header class="w-full bg-gradient-to-r from-[#1a080c] via-[#2e1018] to-[#1a080c] border-b border-amber-500/35 px-3 sm:px-6 py-2.5 shadow-xl sticky top-0 z-30">
+    <div class="max-w-[1620px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-800 flex items-center justify-center text-xl shadow-md border border-amber-200/70 shrink-0">
+          🎭
+        </div>
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.22em] text-amber-300/80 font-bold leading-none">
+            Greenrock Village
+          </div>
+          <h1 class="font-theatre text-base sm:text-xl font-extrabold text-amber-100 tracking-wide leading-tight">
+            TATORT THEATER
+          </h1>
+        </div>
+      </div>
+
+      <!-- Case Navigation Bar -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="prevCaseBtn" class="btn-velvet px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold" title="Vorheriger Fall">
+          ◀
+        </button>
+
+        <select id="caseSelect" class="bg-[#1b0a0e] border border-amber-500/45 text-amber-100 text-xs sm:text-sm font-semibold rounded-lg px-2 py-2 sm:px-2.5 sm:py-1.5 max-w-[165px] sm:max-w-[310px] focus:outline-none focus:border-amber-300 cursor-pointer">
+          <!-- Populated dynamically with all 100 cases -->
+        </select>
+
+        <button id="nextCaseBtn" class="btn-velvet px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-bold" title="Nächster Fall">
+          ▶
+        </button>
+
+        <button id="openCatalogBtn" class="btn-velvet px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5" title="Alle 100 Fallkarten anzeigen">
+          <span>🗂️</span>
+          <span class="hidden sm:inline">100 Fälle</span>
+        </button>
+
+        <span id="solvedBadge" class="px-2 py-1.5 sm:px-2.5 sm:py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/45 text-emerald-300 text-[11px] sm:text-xs font-bold">
+          0 / 100
+        </span>
+      </div>
+
+      <!-- Right Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="soundToggleBtn" class="btn-velvet px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold" title="Ton an/aus">
+          🔊
+        </button>
+        <button id="filesBtn" class="btn-velvet px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" title="Modulare Dateien ansehen">
+          <span>📁</span>
+          <span class="hidden md:inline">Dateien</span>
+        </button>
+        <button id="rulesBtn" class="btn-velvet px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+          <span>📜</span>
+          <span class="hidden xs:inline sm:inline">Regeln</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE QUICK TAB SWITCHER (Visible only below lg breakpoint) -->
+    <div class="lg:hidden max-w-[1620px] mx-auto mt-2.5 grid grid-cols-2 gap-2">
+      <button id="mobileTabCardBtn" class="btn-brass py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 shadow">
+        <span>📜</span>
+        <span>Fallkarte &amp; Hinweise</span>
+      </button>
+      <button id="mobileTabBoardBtn" class="btn-velvet py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 shadow">
+        <span>🎭</span>
+        <span>Logiktafel (<span id="mobilePlacedBadge">0/25</span>)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN TWO-COLUMN GAME ARENA -->
+  <main class="flex-1 w-full max-w-[1620px] mx-auto p-2.5 sm:p-4 lg:p-5 grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-5 items-start">
+
+    <!-- LEFT COLUMN: FALLKARTE (CLUE CARD) -->
+    <section id="clueCardSection" class="lg:col-span-5 xl:col-span-5 clue-card rounded-2xl p-3.5 sm:p-5 flex flex-col gap-3">
+      <!-- Card Header -->
+      <div class="flex items-start justify-between gap-2 border-b-2 border-amber-900/25 pb-2.5">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="cardCaseNumber" class="font-theatre text-xs sm:text-sm font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#2a1510] text-amber-300 shadow">
+              Fall #001
+            </span>
+            <span id="cardDifficultyBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border">
+              Grün • Leicht
+            </span>
+            <span id="cardSolvedStamp" class="hidden text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-800 text-emerald-100">
+              ✓ Gelöst
+            </span>
+          </div>
+          <h2 id="cardTitle" class="font-theatre text-xl sm:text-2xl font-bold text-[#26140d] mt-1.5 leading-snug">
+            Der letzte Vorhang
+          </h2>
+        </div>
+
+        <div class="text-right shrink-0">
+          <div class="text-[11px] uppercase tracking-wider font-bold text-amber-900/70">Tatort</div>
+          <div class="font-parchment font-bold text-sm text-[#3a1f14]">Stadttheater</div>
+        </div>
+      </div>
+
+      <!-- Story / Murder Intro Box -->
+      <div class="bg-[#ead9b7]/85 border border-amber-900/25 rounded-xl p-2.5 sm:p-3 shadow-inner">
+        <p id="cardStory" class="font-parchment text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#2b1a12] italic">
+          Im Stadttheater von Greenrock Village ist ein Mord geschehen! Einer der fünf Schauspieler ist das Opfer, einer der fünf Theatermitarbeiter der Täter.
+        </p>
+      </div>
+
+      <!-- Clues Section Header -->
+      <div class="flex items-center justify-between">
+        <h3 class="font-theatre text-xs sm:text-sm font-bold uppercase tracking-wider text-[#3b2116] flex items-center gap-1.5">
+          <span>🔍</span>
+          <span id="cluesCountTitle">Hinweise &amp; Aussagen</span>
+        </h3>
+        <div class="flex items-center gap-2">
+          <button id="toggleNotesBtn" class="text-[11px] px-2 py-0.5 rounded bg-amber-900/15 hover:bg-amber-900/25 border border-amber-900/30 text-[#3b2116] font-semibold transition">
+            ✏️ Notizblock
+          </button>
+          <span class="text-[11px] text-amber-900/75 font-medium hidden sm:inline">Anklicken zum Abhaken</span>
+        </div>
+      </div>
+
+      <!-- Optional Detective Scratchpad -->
+      <div id="scratchpadBox" class="hidden">
+        <textarea id="scratchpadInput" rows="2" placeholder="Eigene Deduktions-Notizen zu diesem Fall (z. B. Mary ≠ Seil, Tom im gelben Zimmer)..."
+          class="w-full rounded-xl bg-white/85 border border-amber-900/35 p-2 text-xs font-sans text-[#24160f] focus:outline-none focus:border-amber-700"></textarea>
+      </div>
+
+      <!-- Clues List -->
+      <div id="cluesContainer" class="flex flex-col gap-1.5 max-h-[52vh] sm:max-h-[370px] lg:max-h-[415px] overflow-y-auto pr-1">
+        <!-- Dynamically populated natural-language German clues -->
+      </div>
+
+      <!-- Bottom Card Footer: Zielfrage (Target Question) -->
+      <div class="mt-auto pt-2.5 border-t-2 border-amber-900/30 flex flex-col gap-2">
+        <div class="bg-gradient-to-r from-[#2c150f] via-[#3a1b13] to-[#2c150f] text-amber-100 rounded-xl p-3 border border-amber-500/40 shadow-md">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-amber-300 flex items-center gap-1">
+              <span>🎯</span>
+              <span>Zielfrage der Fallkarte</span>
+            </span>
+            <button id="hintBtn" class="px-2.5 py-1 sm:py-0.5 rounded-md bg-amber-500/25 hover:bg-amber-500/40 border border-amber-400/50 text-amber-200 text-[11px] font-semibold shrink-0 transition">
+              🧭 Nächster Logikschritt
+            </button>
+          </div>
+          <p id="cardTargetQuestion" class="font-parchment text-base sm:text-[17px] font-bold text-amber-50 leading-snug">
+            Wer hat Mary ermordet?
+          </p>
+          <p class="text-[11px] text-amber-200/75 mt-1">
+            Jede Fallkarte ist schrittweise ohne Raten lösbar – alle <strong>25 Plättchen</strong> lassen sich eindeutig den 5 Spalten zuordnen.
+          </p>
+        </div>
+
+        <!-- Mobile Quick Switch to Board CTA -->
+        <button id="mobileGoToBoardBtn" class="lg:hidden btn-brass w-full py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2">
+          <span>🎭</span>
+          <span>Zur Logiktafel &amp; Plättchen wechseln ▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: LOGIKTAFEL (5x5 GRID) + BLÄTTCHEN-ABLAGE (25 TILES) -->
+    <section id="boardArenaSection" class="hidden lg:flex lg:col-span-7 xl:col-span-7 flex-col gap-3 sm:gap-4">
+
+      <!-- Mobile Compact Target Reminder Banner (Visible only on mobile when viewing the board) -->
+      <div class="lg:hidden bg-gradient-to-r from-[#2c150f] via-[#3a1b13] to-[#2c150f] text-amber-100 rounded-xl px-3 py-2 border border-amber-500/40 shadow flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[9px] font-extrabold uppercase tracking-widest text-amber-300">🎯 Zielfrage</div>
+          <div id="mobileStickyTargetQuestion" class="font-parchment text-xs font-bold text-amber-50 truncate">
+            Wer hat Mary ermordet?
+          </div>
+        </div>
+        <button id="mobileHintBtn" class="px-2.5 py-1.5 rounded-lg bg-amber-500/25 border border-amber-400/50 text-amber-200 text-[11px] font-bold shrink-0">
+          🧭 Tipp
+        </button>
+      </div>
+
+      <!-- LOGIKTAFEL CONTAINER -->
+      <div class="logic-board rounded-2xl p-2.5 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 sm:mb-3">
+          <div>
+            <h2 class="font-theatre text-sm sm:text-lg font-bold text-amber-200 tracking-wide flex items-center gap-1.5 sm:gap-2">
+              <span>🎭</span>
+              <span>LOGIKTAFEL (5 Spalten)</span>
+            </h2>
+            <p class="text-[11px] sm:text-xs text-amber-100/75">
+              Jede <strong>senkrechte Spalte</strong> bildet eine 5er-Kombination (Reihenfolge egal).
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+            <button id="clearBoardBtn" class="btn-velvet px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1" title="Alle Plättchen zurück in die Ablage">
+              <span>↩️</span>
+              <span>Leeren</span>
+            </button>
+            <button id="checkSolutionBtn" class="btn-brass px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+              <span>⚖️</span>
+              <span>Lösung prüfen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Column Headers (5 Unordered Combination Pillars) -->
+        <div class="grid grid-cols-[54px_repeat(5,minmax(0,1fr))] sm:grid-cols-[106px_repeat(5,minmax(0,1fr))] gap-1 sm:gap-2 mb-1.5 text-center">
+          <div class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-amber-400/70 flex items-center justify-center">
+            Typ
+          </div>
+          <div class="bg-black/40 border border-amber-500/25 rounded-lg py-1 px-0.5 sm:px-1 text-[10px] sm:text-xs font-bold text-amber-200 truncate">
+            <span class="sm:hidden">Sp. A</span><span class="hidden sm:inline">Spalte A</span>
+          </div>
+          <div class="bg-black/40 border border-amber-500/25 rounded-lg py-1 px-0.5 sm:px-1 text-[10px] sm:text-xs font-bold text-amber-200 truncate">
+            <span class="sm:hidden">Sp. B</span><span class="hidden sm:inline">Spalte B</span>
+          </div>
+          <div class="bg-black/40 border border-amber-500/25 rounded-lg py-1 px-0.5 sm:px-1 text-[10px] sm:text-xs font-bold text-amber-200 truncate">
+            <span class="sm:hidden">Sp. C</span><span class="hidden sm:inline">Spalte C</span>
+          </div>
+          <div class="bg-black/40 border border-amber-500/25 rounded-lg py-1 px-0.5 sm:px-1 text-[10px] sm:text-xs font-bold text-amber-200 truncate">
+            <span class="sm:hidden">Sp. D</span><span class="hidden sm:inline">Spalte D</span>
+          </div>
+          <div class="bg-black/40 border border-amber-500/25 rounded-lg py-1 px-0.5 sm:px-1 text-[10px] sm:text-xs font-bold text-amber-200 truncate">
+            <span class="sm:hidden">Sp. E</span><span class="hidden sm:inline">Spalte E</span>
+          </div>
+        </div>
+
+        <!-- 5x5 Grid Rows (Each Row = 1 Category) -->
+        <div id="boardGrid" class="flex flex-col gap-1 sm:gap-2">
+          <!-- 5 Category Rows x 5 Column Cells generated by JS -->
+        </div>
+
+        <!-- Status / Feedback Banner -->
+        <div id="boardStatusBar" class="mt-2.5 sm:mt-3 px-2.5 sm:px-3 py-2 rounded-xl bg-black/40 border border-amber-500/20 text-[11px] sm:text-xs text-amber-100/85 flex items-center justify-between gap-2">
+          <span id="statusMessage">Tippe unten ein Plättchen an und danach auf ein leuchtendes Zielfeld in seiner Zeile (A–E).</span>
+          <span id="placedCounter" class="font-bold text-amber-300 shrink-0">0 / 25</span>
+        </div>
+      </div>
+
+      <!-- BLÄTTCHEN-ABLAGE (TOKEN TRAY) -->
+      <div class="logic-board rounded-2xl p-2.5 sm:p-5">
+        <div class="flex items-center justify-between mb-2 sm:mb-3 gap-2">
+          <h3 class="font-theatre text-xs sm:text-base font-bold text-amber-200 tracking-wide flex items-center gap-1.5 sm:gap-2">
+            <span>🧩</span>
+            <span>PLASTIKPLÄTTCHEN (25 Steine)</span>
+          </h3>
+          <span class="text-[10px] sm:text-[11px] text-amber-200/75">
+            <span class="sm:hidden">Tippen = Auswählen • Doppeltipp = Zurück</span>
+            <span class="hidden sm:inline">Rechtsklick oder Doppelklick auf Tafel-Stein = Zurücklegen</span>
+          </span>
+        </div>
+
+        <!-- 5 Category Rows of 5 Tokens -->
+        <div id="tokenTray" class="flex flex-col gap-1.5 sm:gap-2">
+          <!-- Populated dynamically with the 5 categories -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- MODAL: CASE CATALOG (ALL 100 CASES IN 3 AUTHENTIC TIERS) -->
+  <div id="catalogModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 z-50">
+    <div class="bg-[#231015] border-2 border-amber-500/50 rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl animate-pop">
+      <div class="p-4 sm:p-5 border-b border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-theatre text-xl font-bold text-amber-200">Fallakten-Archiv (100 Fallkarten)</h2>
+          <p class="text-xs text-amber-100/70">Unterteilt in die drei Schwierigkeitsstufen Grün (Leicht), Blau (Mittel) und Rot (Schwer).</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button data-filter="all" class="filter-btn btn-brass px-3 py-1 rounded-lg text-xs">Alle (100)</button>
+          <button data-filter="Grün" class="filter-btn btn-velvet px-3 py-1 rounded-lg text-xs">🟢 Grün / Leicht (1–34)</button>
+          <button data-filter="Blau" class="filter-btn btn-velvet px-3 py-1 rounded-lg text-xs">🔵 Blau / Mittel (35–67)</button>
+          <button data-filter="Rot" class="filter-btn btn-velvet px-3 py-1 rounded-lg text-xs">🔴 Rot / Schwer (68–100)</button>
+          <button id="closeCatalogBtn" class="ml-2 w-8 h-8 rounded-lg bg-red-950/80 border border-red-400/40 text-red-200 font-bold hover:bg-red-800">✕</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5">
+        <!-- 100 Case Cards rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RULES & INSTRUCTIONS -->
+  <div id="rulesModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 z-50">
+    <div class="clue-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-7 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between border-b-2 border-amber-900/25 pb-3 mb-4">
+        <h2 class="font-theatre text-2xl font-bold text-[#2a150e]">Spielregeln – Tatort Theater</h2>
+        <button id="closeRulesBtn" class="w-8 h-8 rounded-lg bg-[#2a150e] text-amber-200 font-bold">✕</button>
+      </div>
+
+      <div class="font-parchment text-base text-[#271710] space-y-3 leading-relaxed">
+        <p>
+          Im <strong>Stadttheater von Greenrock Village</strong> ist ein Mord geschehen! Einer der <strong>fünf Schauspieler</strong> ist das Opfer und einer der <strong>fünf Theatermitarbeiter</strong> der Täter.
+        </p>
+
+        <div class="bg-[#ead9b7] border border-amber-900/25 rounded-xl p-3.5 space-y-2">
+          <h3 class="font-theatre font-bold text-sm uppercase tracking-wider text-[#3b2014]">Die 5 Kategorien (25 Plastikplättchen)</h3>
+          <ul class="list-disc pl-5 space-y-1 text-[15px]">
+            <li><strong>5 Garderoben / Zimmer:</strong> Gelbes Zimmer, Blaues Zimmer, Weißes Zimmer, Rotes Zimmer, Grünes Zimmer</li>
+            <li><strong>5 Schauspieler (Opfer):</strong> Mary, Joan, Marlon, John, Claire</li>
+            <li><strong>5 Theatermitarbeiter (Täter):</strong> Lisa (Maskenbildnerin), Tom (Barkeeper), Sarah (Platzanweiserin), David (Bühnenarbeiter), Michelle McCollin (Regisseurin)</li>
+            <li><strong>5 Tatwaffen / Gegenstände:</strong> Seil, Schere, Dolch, Giftfläschchen, Kerzenleuchter</li>
+            <li><strong>5 Uhrzeiten:</strong> 18:00 Uhr, 21:00 Uhr, 0:00 Uhr, 3:00 Uhr, 9:00 Uhr</li>
+          </ul>
+        </div>
+
+        <h3 class="font-theatre font-bold text-sm uppercase tracking-wider text-[#3b2014]">Spaltenprinzip &amp; Gewinnbedingung</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-[15px]">
+          <li><strong>Senkrechte Spalten = Kombinationen:</strong> Ordne die zusammengehörigen Elemente aus den 5 Kategorien jeweils in <strong>derselben senkrechten Spalte (Spalte A bis E)</strong> untereinander an.</li>
+          <li><strong>Reihenfolge der Spalten ist egal:</strong> Es spielt keine Rolle, ob eine Kombination in Spalte A, B, C, D oder E liegt – entscheidend ist allein, dass die richtigen Plättchen in derselben Spalte zusammenliegen!</li>
+          <li><strong>Lückenlose Logik:</strong> Jede der 100 Fallkarten besitzt genau <strong>eine eindeutige Gesamtlösung</strong> für alle 25 Plättchen. Sobald alle 5 Spalten (oder die gesuchte Kombination der Zielfrage) fehlerfrei liegen, gewinnst du den Fall.</li>
+        </ul>
+
+        <div class="pt-2 flex justify-end">
+          <button id="startPlayingBtn" class="btn-brass px-5 py-2 rounded-xl text-sm font-sans">Verstanden, weiter ermitteln!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MODULAR ARCHITECTURE / FILE EXPORT -->
+  <div id="filesModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 z-50">
+    <div class="bg-[#231015] border-2 border-amber-500/50 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl animate-pop text-amber-100">
+      <div class="flex items-center justify-between border-b border-amber-500/25 pb-3 mb-4">
+        <div>
+          <h2 class="font-theatre text-xl font-bold text-amber-200">Modulare Projektarchitektur</h2>
+          <p class="text-xs text-amber-100/70">Saubere Trennung von Spieldaten, Logik-Solver, Fallgenerator und UI-Engine.</p>
+        </div>
+        <button id="closeFilesBtn" class="w-8 h-8 rounded-lg bg-red-950/80 border border-red-400/40 text-red-200 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-black/45 border border-amber-500/25 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-amber-300">0. assets/ &amp; js/assets.js (25 Grafiken)</div>
+            <div class="text-amber-100/75">25 liebevoll illustrierte SVG-Kärtchen-Grafiken in <code>assets/rooms</code>, <code>actors</code>, <code>staff</code>, <code>weapons</code> &amp; <code>times</code>.</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 border border-emerald-500/30">25 SVGs</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-black/45 border border-amber-500/25 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-amber-300">1. js/gameData.js &amp; css/styles.css</div>
+            <div class="text-amber-100/75">Stammdaten aller 25 Plastikplättchen sowie Theater- &amp; Kärtchen-Styling.</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 border border-emerald-500/30">Aktiv</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-black/45 border border-amber-500/25 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-amber-300">2. js/solver.js &amp; js/sound.js</div>
+            <div class="text-amber-100/75">Logik-Solver für 100 eindeutig lösbare Fallkarten (Grün, Blau, Rot) &amp; Web-Audio-Klangsynthese.</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 border border-emerald-500/30">Aktiv</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-black/45 border border-amber-500/25 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-amber-300">3. js/app.js &amp; index.html</div>
+            <div class="text-amber-100/75">Interaktive 5×5-Logiktafel, Drag &amp; Drop, Touch-Steuerung und Spalten-Validator.</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-900/50 text-emerald-300 border border-emerald-500/30">Aktiv</span>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-amber-500/25 flex items-center justify-between">
+        <button id="downloadHtmlBtn" class="btn-brass px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+          <span>⬇️</span>
+          <span>App als eigenständige HTML-Datei speichern</span>
+        </button>
+        <button id="closeFilesBtn2" class="btn-velvet px-4 py-2 rounded-xl text-xs font-semibold">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VICTORY / CASE SOLVED -->
+  <div id="victoryModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6 z-50">
+    <div class="clue-card rounded-2xl max-w-lg w-full p-6 text-center shadow-2xl animate-pop">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-emerald-800 text-amber-200 flex items-center justify-center text-3xl shadow-lg border-2 border-amber-400">
+        🏆
+      </div>
+      <span id="victoryCaseLabel" class="text-xs font-extrabold uppercase tracking-widest text-amber-900">Fall #001 gelöst</span>
+      <h2 id="victoryTitle" class="font-theatre text-2xl sm:text-3xl font-bold text-[#24120b] mt-1">
+        Zielfrage korrekt gelöst!
+      </h2>
+      <div id="victoryRankBadge" class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-900/15 text-amber-950 border border-amber-900/30">
+        Fall-Aufklärung
+      </div>
+      <p id="victorySummary" class="font-parchment text-base text-[#2f1c14] mt-3 bg-[#ead9b7] p-3.5 rounded-xl border border-amber-900/25 leading-relaxed">
+        Alle gesuchten Spuren liegen korrekt in derselben Spalte vereint!
+      </p>
+
+      <div class="mt-5 flex items-center justify-center gap-3 flex-wrap">
+        <button id="closeVictoryBtn" class="btn-velvet px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+          Weiter auf Tafel tüfteln
+        </button>
+        <button id="victoryNextBtn" class="btn-brass px-5 py-2 rounded-xl text-xs sm:text-sm">
+          Nächster Fall ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODULAR APPLICATION ARCHITECTURE                                      -->
+  <!-- 1. GameData | 2. ConstraintSolver & ClueGenerator | 3. UI & Validator -->
+  <!-- ===================================================================== -->
+    <script src="js/assets.js"></script>
+  <script src="js/gameData.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
